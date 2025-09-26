@@ -1,0 +1,1290 @@
+/* Root Variables */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #414042;
+    --text-color: #000;
+    --background-color: #f8f9fa;
+    --grid-color: transparent;
+    --border-color: #000;
+    --btn-primary: #007bff;
+    --btn-hover: #0056b3;
+    --shadow: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-hover: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* You can add global styles to this file, and also import other style files */
+@import url(https://db.onlinewebfonts.com/c/e8265e33dfba2c2751ec163c68553e74?family=Gilroy+GEO+Heavy);
+
+@font-face {
+  font-family: "Gilroy GEO Heavy";
+  src: url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.eot");
+  src: url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.eot?#iefix")format("embedded-opentype"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.woff2")format("woff2"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.woff")format("woff"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.ttf")format("truetype"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.svg#Gilroy GEO Heavy")format("svg");
+}
+
+@font-face {
+  font-family: 'DM Grigol Robakidze';
+  src: url('DM-Grigol-Robakidze.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Gilroy GEO Heavy", sans-serif;
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.game-header h1 {
+    color: #000;
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'DM Grigol Robakidze', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    margin: 0;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.new-game-btn, .display-btn, .open-foods-btn, .admin-btn, .back-btn, .redo-btn {
+    padding: 8px 16px;
+    background: var(--primary-color);
+    color: white;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.end-game-btn {
+    padding: 8px 16px;
+    background: rgb(255,0,0);
+    color: white;
+    border: 1px solid rgb(255,0,0);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.new-game-btn:hover, .back-btn.enabled:hover, .redo-btn.enabled:hover {
+    background: var(--btn-hover);
+    border-color: var(--btn-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.end-game-btn:hover {
+    background: rgb(255,0,0);
+    border-color: rgb(255,0,0);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.back-btn {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgb(255,0,0) !important;
+    border-color: rgb(255,0,0) !important;
+    color: white !important;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.back-btn.enabled {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.redo-btn {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #28a745 !important;
+    border-color: #28a745 !important;
+    color: white !important;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.redo-btn.enabled {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.display-btn {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.display-btn:hover {
+    background: #218838;
+    border-color: #218838;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.display-btn:disabled {
+    background: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #fff !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.display-btn:disabled:hover {
+    background: #6c757d !important;
+    border-color: #6c757d !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.admin-btn {
+    background: #6f42c1;
+    border-color: #6f42c1;
+}
+
+.admin-btn:hover {
+    background: #5a32a3;
+    border-color: #5a32a3;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.open-foods-btn {
+    background: #fd7e14;
+    border-color: #fd7e14;
+}
+
+.open-foods-btn:hover {
+    background: #e8650e;
+    border-color: #e8650e;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.header-player-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 25%;
+}
+
+.header-points-section {
+    display: flex;
+    align-items: center;
+}
+
+.points-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.currency-prefix {
+    position: absolute;
+    right: 12px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #000;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.header-name-input {
+    padding: 5px;
+    background: white;
+    font-size: 2.5rem;
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    border:none;
+    border-radius: 8px;
+    color: #000;
+    min-width: 150px;
+    max-width: 550px;
+}
+
+.header-name-input:focus {
+    outline: none;
+    border-color: #000;
+}
+
+.header-points-input {
+    width: 180px;
+    padding: 0 15px 0 0;
+    border:none;
+    border-radius: 8px;
+    font-size: 3rem;
+    text-align: center;
+    font-weight: bold;
+    color: #000;
+    background: white;
+}
+
+.header-points-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    background: white;
+}
+
+
+/* Main Game Area */
+.main-game-area {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+    flex: 1;
+    height: calc(100vh - 120px);
+}
+
+/* Player Sections */
+.player-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: transparent;
+    min-height: 500px;
+}
+
+
+
+/* Food Icons */
+.food-icons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.food-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: transparent;
+    border: none;
+    cursor: grab;
+    transition: all 0.3s ease;
+    min-height: 80px;
+}
+
+.food-icon:hover {
+    transform: translateY(-2px) scale(1.1);
+}
+
+.food-icon:active {
+    cursor: grabbing;
+}
+
+.food-icon.visual-only {
+    cursor: grab;
+}
+
+.food-icon.visual-only:hover {
+    transform: translateY(-2px) scale(1.1);
+}
+
+.food-icon.visual-only:active {
+    cursor: grabbing;
+}
+
+/* Drag and drop visual feedback */
+.food-icon.dragging {
+    opacity: 0.5;
+    transform: scale(1.1);
+    z-index: 1000;
+}
+
+.food-icon.drag-target {
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.food-icon.drag-over {
+    border: 2px solid #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+    transform: scale(1.05);
+}
+
+
+/* Center Grid */
+.center-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 1px solid #000;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.grid-square {
+    background: transparent;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11rem;
+    font-weight: bold;
+    cursor: grab;
+    transition: all 0.3s ease;
+    position: relative;
+    user-select: none;
+}
+
+.grid-square:active {
+    cursor: grabbing;
+}
+
+.grid-square.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    z-index: 1000;
+}
+
+.grid-square.drag-over {
+    background: rgba(0, 123, 255, 0.3);
+    border: 2px dashed var(--primary-color);
+}
+
+.grid-square:hover {
+    background: rgba(0, 123, 255, 0.1);
+    border: 2px solid #000;
+}
+
+.grid-square.selected {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Game Interface */
+.game-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    position: relative;
+    border: 1px solid #000;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: transparent;
+    color: #000;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 20;
+}
+
+.close-btn:hover {
+    background: #000;
+    color: white;
+}
+
+.selected-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.selected-number-display {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+}
+
+.selected-food-display {
+    font-size: 6rem;
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #000;
+}
+
+.help-timer-display,
+.challenge-timer-display,
+.super-game-timer-display {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #000;
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.player-selection {
+    display: flex;
+    gap: 40px;
+}
+
+.player-btn {
+    padding: 15px 30px;
+    font-size: 2rem;
+    font-weight: bold;
+    border: 2px solid #000;
+    border-radius: 8px;
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.player-btn:hover {
+    background: rgba(0, 123, 255, 0.1);
+}
+
+/* Ensure selected state border is maintained on hover */
+.player-btn.selected:hover {
+    border: 2px solid #000;
+}
+
+.player-btn.selected {
+    border: 2px solid #000;
+}
+
+/* Selected state with darker backgrounds */
+.player-btn#guest-btn.selected {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#host-btn.selected {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#help-guest-btn.selected {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#help-host-btn.selected {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#challenge-guest-btn.selected {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#challenge-host-btn.selected {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#super-game-guest-btn.selected {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#super-game-host-btn.selected {
+    background: #e55a00;
+    border-color: #000;
+}
+
+/* Maintain selected colors on hover */
+.player-btn#guest-btn.selected:hover {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#host-btn.selected:hover {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#help-guest-btn.selected:hover {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#help-host-btn.selected:hover {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#challenge-guest-btn.selected:hover {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#challenge-host-btn.selected:hover {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#super-game-guest-btn.selected:hover {
+    background: #0056b3;
+    border-color: #000;
+}
+
+.player-btn#super-game-host-btn.selected:hover {
+    background: #e55a00;
+    border-color: #000;
+}
+
+.player-btn#guest-btn {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.player-btn#host-btn {
+    background: #fd7e14;
+    color: white;
+    border-color: #fd7e14;
+}
+
+.player-btn#guest-btn:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.player-btn#host-btn:hover {
+    background: #e55a00;
+    border-color: #e55a00;
+}
+
+/* Help Interface Player Buttons */
+.player-btn#help-guest-btn {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.player-btn#help-host-btn {
+    background: #fd7e14;
+    color: white;
+    border-color: #fd7e14;
+}
+
+.player-btn#help-guest-btn:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.player-btn#help-host-btn:hover {
+    background: #e55a00;
+    border-color: #e55a00;
+}
+
+/* Challenge Interface Player Buttons */
+.player-btn#challenge-guest-btn {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.player-btn#challenge-host-btn {
+    background: #fd7e14;
+    color: white;
+    border-color: #fd7e14;
+}
+
+.player-btn#challenge-guest-btn:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.player-btn#challenge-host-btn:hover {
+    background: #e55a00;
+    border-color: #e55a00;
+}
+
+/* Super Game Interface Player Buttons */
+.player-btn#super-game-guest-btn {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.player-btn#super-game-host-btn {
+    background: #fd7e14;
+    color: white;
+    border-color: #fd7e14;
+}
+
+.player-btn#super-game-guest-btn:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.player-btn#super-game-host-btn:hover {
+    background: #e55a00;
+    border-color: #e55a00;
+}
+
+.timer-input-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.timer-input {
+    padding: 12px 16px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #000;
+    border-radius: 8px;
+    background: white;
+    color: #000;
+    width: 150px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn {
+    padding: 16px 32px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border: 2px solid #000;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-btn {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.start-btn:hover {
+    background: #218838;
+    border-color: #218838;
+}
+
+.start-btn:disabled {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: #fff;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.start-btn:disabled:hover {
+    background: #6c757d;
+    border-color: #6c757d;
+    transform: none;
+}
+
+.success-btn {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.success-btn:hover {
+    background: #218838;
+    border-color: #218838;
+}
+
+.fail-btn {
+    background: rgb(255,0,0);
+    color: white;
+    border-color: rgb(255,0,0);
+}
+
+.fail-btn:hover {
+    background: rgb(255,0,0);
+    border-color: rgb(255,0,0);
+}
+
+.help-action-btn {
+    background: rgb(255,0,0);
+    color: white;
+    border-color: rgb(255,0,0);
+}
+
+.help-action-btn:hover {
+    background: rgb(255,0,0);
+    border-color: rgb(255,0,0);
+}
+
+.grid-square.help-item {
+    background: rgba(255, 193, 7, 0.2);
+    padding: 5px;
+}
+
+.grid-square.help-item:hover {
+    background: rgba(255, 193, 7, 0.3);
+}
+
+.help-image {
+    width: 70%;
+    height: 80%;
+    object-fit: contain;
+
+}
+
+/* Help Interface */
+.help-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border: 1px solid #000;
+}
+
+.help-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 80%;
+    text-align: center;
+}
+
+.help-game-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Challenge Interface */
+.challenge-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border: 1px solid #000;
+}
+
+.challenge-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 80%;
+    text-align: center;
+}
+
+.challenge-symbol-display {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+}
+
+.challenge-text-display {
+    font-size: 1.5rem;
+    color: #000;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.challenge-game-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Super Game Interface */
+.super-game-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border: 1px solid #000;
+}
+
+.super-game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 80%;
+    text-align: center;
+}
+
+.super-game-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    font-family: 'DM Grigol Robakidze', serif;
+}
+
+.super-game-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.super-game-points-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.super-game-points-section .points-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.super-game-points-section label {
+    font-weight: bold;
+    color: #000;
+    font-size: 0.8rem;
+}
+
+.super-game-points-section input {
+    width: 120px;
+    height: 50px;
+    padding: 8px;
+    border: 2px solid #000;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.super-game-food-display {
+    margin: 10px 0;
+}
+
+.super-game-food-display img {
+    transition: transform 0.3s ease;
+    width: 100px !important;
+    height: 100px !important;
+}
+
+.super-game-food-display img:hover {
+    transform: scale(1.05);
+}
+
+/* Super Game Button */
+.super-game-btn {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #000;
+    border: 2px solid #000;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.super-game-btn:hover {
+    background: linear-gradient(135deg, #ffed4e, #ffd700);
+    transform: translateY(-2px);
+}
+
+.super-game-btn:active {
+    transform: translateY(0);
+}
+
+.help-image-display {
+    max-width: 200px;
+    max-height: 200px;
+}
+
+.help-image-display img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.help-text-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+    line-height: 1.4;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    border: 2px solid #000;
+}
+
+.grid-square.challenge-item {
+    background: rgba(220, 53, 69, 0.2);
+    font-size: 11rem;
+    font-weight: bold;
+}
+
+.grid-square.challenge-item:hover {
+    background: rgba(220, 53, 69, 0.3);
+}
+
+.grid-square.disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    position: relative;
+}
+
+.grid-square.disabled::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    background: rgba(255, 217, 0, 0.7);
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.grid-square.disabled > * {
+    position: relative;
+    z-index: 2;
+    opacity: 0.3;
+}
+
+.food-icon.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-game-area {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        height: auto;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .game-header h1 {
+        font-size: 2rem;
+        order: 1;
+    }
+    
+    .header-player-section:first-child {
+        order: 2;
+    }
+    
+    .header-player-section:last-child {
+        order: 3;
+    }
+    
+    .header-name-input {
+        min-width: 200px;
+    }
+    
+    .header-player-section {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .center-grid {
+        height: 300px;
+    }
+    
+    .player-section {
+        min-height: auto;
+    }
+    
+    .food-icons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .player-section {
+        padding: 15px;
+    }
+    
+    .center-grid {
+        height: 250px;
+    }
+}
+
+/* End Game Modal */
+.end-game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.end-game-content {
+    background: white;
+    border-radius: 20px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    border: 3px solid var(--primary-color);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.end-game-winner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.winner-name {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0;
+    font-family: 'DM Grigol Robakidze', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.winner-amount {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    background: #f8f9fa;
+    padding: 20px 40px;
+    border-radius: 15px;
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+.currency-symbol {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.amount {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.close-end-game-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgb(255,0,0);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.close-end-game-btn:hover {
+    background: rgb(255,0,0);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Responsive design for end game modal */
+@media (max-width: 768px) {
+    .end-game-content {
+        padding: 40px 30px;
+        margin: 20px;
+    }
+    
+    .winner-name {
+        font-size: 2.5rem;
+    }
+    
+    .winner-amount {
+        font-size: 2rem;
+        padding: 15px 30px;
+    }
+    
+    .currency-symbol {
+        font-size: 1.5rem;
+    }
+    
+    .amount {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .end-game-content {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .winner-name {
+        font-size: 2rem;
+    }
+    
+    .winner-amount {
+        font-size: 1.5rem;
+        padding: 12px 20px;
+    }
+    
+    .currency-symbol {
+        font-size: 1.2rem;
+    }
+    
+    .amount {
+        font-size: 1.5rem;
+    }
+}

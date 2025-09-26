@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ჭამე ან აჭამე - Eat or Feed Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-player-section">
+                <input type="text" class="header-name-input guest-header-input" placeholder="Guest Name" id="guest-name">
+                <div class="header-points-section">
+                    <div class="points-input-wrapper">
+                        <span class="currency-prefix">₾</span>
+                        <input type="number" class="header-points-input" id="guest-points" value="0">
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <h1>ჭამე ან აჭამე</h1>
+                <div class="header-buttons">
+        <button class="new-game-btn" id="new-game-btn">New Game</button>
+        <button class="display-btn" id="display-btn">Open Display</button>
+        <button class="open-foods-btn" id="open-foods-btn">Open Foods</button>
+        <button class="admin-btn" id="admin-btn">Admin Panel</button>
+        <button class="super-game-btn" id="super-game-btn">Super Game</button>
+        <button class="end-game-btn" id="end-game-btn">End Game</button>
+        <button class="back-btn" id="back-btn">◀</button>
+        <button class="redo-btn" id="redo-btn">▶</button>
+                </div>
+            </div>
+            <div class="header-player-section">
+                <input type="text" class="header-name-input host-header-input" placeholder="Host Name" id="host-name">
+                <div class="header-points-section">
+                    <div class="points-input-wrapper">
+                        <span class="currency-prefix">₾</span>
+                        <input type="number" class="header-points-input" id="host-points" value="0">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="main-game-area">
+            <!-- Guest Section -->
+            <div class="player-section guest-section">
+                <div class="food-icons" id="guest-food-icons">
+                    <div class="food-icon">🍎</div>
+                    <div class="food-icon">🍕</div>
+                    <div class="food-icon">🍔</div>
+                    <div class="food-icon">🥗</div>
+                    <div class="food-icon">🍰</div>
+                    <div class="food-icon">🍟</div>
+                </div>
+            </div>
+
+            <!-- Center Grid -->
+            <div class="center-grid">
+                <div class="grid-container" id="grid-container">
+                    <div class="grid-square">1</div>
+                    <div class="grid-square">2</div>
+                    <div class="grid-square">3</div>
+                    <div class="grid-square">4</div>
+                    <div class="grid-square">5</div>
+                    <div class="grid-square">6</div>
+                    <div class="grid-square">7</div>
+                    <div class="grid-square">8</div>
+                    <div class="grid-square help-item" data-help-type="onion">
+                        <img src="images/onion.png" alt="Onion" class="help-image">
+                    </div>
+                    <div class="grid-square help-item" data-help-type="salty">
+                        <img src="images/salty.png" alt="Salty" class="help-image">
+                    </div>
+                    <div class="grid-square help-item" data-help-type="tomato">
+                        <img src="images/tomato.png" alt="Tomato" class="help-image">
+                    </div>
+                    <div class="grid-square challenge-item">ჩ</div>
+                    
+                    <!-- Game Interface (hidden by default, spans all grid) -->
+                    <div class="game-interface" id="game-interface" style="display: none; grid-column: 1 / -1; grid-row: 1 / -1;">
+                        <button class="close-btn" id="close-btn">×</button>
+                        <div class="selected-content">
+                            <div class="selected-number-display" id="selected-number">0</div>
+                            <div class="selected-food-display" id="selected-food">🍎</div>
+                        </div>
+                        <div class="game-controls">
+                            <div class="player-selection">
+                                <button class="player-btn" id="guest-btn">Guest</button>
+                                <button class="player-btn" id="host-btn">Host</button>
+                            </div>
+                            <div class="timer-input-section">
+                                <input type="text" class="timer-input" id="timer-input" value="3:00">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn start-btn" id="start-btn">Start</button>
+                                <button class="action-btn success-btn" id="success-btn" style="display: none;">Success</button>
+                                <button class="action-btn fail-btn" id="fail-btn" style="display: none;">Fail</button>
+                                <button class="action-btn help-action-btn" id="help-action-btn" style="display: none;">Help</button>
+                            </div>
+                            <div class="timer-display" id="timer-display" style="display: none;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Help Interface (hidden by default, spans all grid) -->
+                    <div class="help-interface" id="help-interface" style="display: none; grid-column: 1 / -1; grid-row: 1 / -1;">
+                        <button class="close-btn" id="help-close-btn">×</button>
+                        <div class="help-content">
+                            <div class="help-image-display" id="help-image-display"></div>
+                            <div class="help-text-display" id="help-text-display"></div>
+                        </div>
+                        <div class="help-game-controls">
+                            <div class="player-selection">
+                                <button class="player-btn" id="help-guest-btn">Guest</button>
+                                <button class="player-btn" id="help-host-btn">Host</button>
+                            </div>
+                            <div class="timer-input-section">
+                                <input type="text" class="timer-input" id="help-timer-input" value="3:00">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn start-btn" id="help-start-btn">Start</button>
+                                <button class="action-btn success-btn" id="help-success-btn" style="display: none;">Success</button>
+                                <button class="action-btn fail-btn" id="help-fail-btn" style="display: none;">Fail</button>
+                            </div>
+                            <div class="help-timer-display" id="help-timer-display" style="display: none;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge Interface (hidden by default, spans all grid) -->
+                    <div class="challenge-interface" id="challenge-interface" style="display: none; grid-column: 1 / -1; grid-row: 1 / -1;">
+                        <button class="close-btn" id="challenge-close-btn">×</button>
+                        <div class="challenge-content">
+                            <div class="challenge-symbol-display" id="challenge-symbol-display">?</div>
+                            <div class="challenge-text-display" id="challenge-text-display"></div>
+                        </div>
+                        <div class="challenge-game-controls">
+                            <div class="player-selection">
+                                <button class="player-btn" id="challenge-guest-btn">Guest</button>
+                                <button class="player-btn" id="challenge-host-btn">Host</button>
+                            </div>
+                            <div class="timer-input-section">
+                                <input type="text" class="timer-input" id="challenge-timer-input" value="3:00">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn start-btn" id="challenge-start-btn">Start</button>
+                                <button class="action-btn success-btn" id="challenge-success-btn" style="display: none;">Success</button>
+                                <button class="action-btn fail-btn" id="challenge-fail-btn" style="display: none;">Fail</button>
+                            </div>
+                            <div class="challenge-timer-display" id="challenge-timer-display" style="display: none;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Super Game Interface (hidden by default, spans all grid) -->
+                    <div class="super-game-interface" id="super-game-interface" style="display: none; grid-column: 1 / -1; grid-row: 1 / -1;">
+                        <button class="close-btn" id="super-game-close-btn">×</button>
+                        <div class="super-game-content">
+                            <div class="super-game-title">სუპერ თამაში</div>
+                            <div class="super-game-food-display" id="super-game-food-display"></div>
+                        </div>
+                        <div class="super-game-controls">
+                            <div class="super-game-points-section">
+                                <div class="points-input-group">
+                                    <label for="super-game-success-points">Success Points:</label>
+                                    <input type="number" id="super-game-success-points" value="0" placeholder="Enter points for success">
+                                </div>
+                                <div class="points-input-group">
+                                    <label for="super-game-fail-points">Fail Points:</label>
+                                    <input type="number" id="super-game-fail-points" value="0" placeholder="Enter points for fail">
+                                </div>
+                            </div>
+                            <div class="player-selection">
+                                <button class="player-btn" id="super-game-guest-btn">Guest</button>
+                                <button class="player-btn" id="super-game-host-btn">Host</button>
+                            </div>
+                            <div class="timer-input-section">
+                                <input type="text" class="timer-input" id="super-game-timer-input" value="3:00">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn start-btn" id="super-game-start-btn">Start</button>
+                                <button class="action-btn success-btn" id="super-game-success-btn" style="display: none;">Success</button>
+                                <button class="action-btn fail-btn" id="super-game-fail-btn" style="display: none;">Fail</button>
+                            </div>
+                            <div class="super-game-timer-display" id="super-game-timer-display" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Host Section -->
+            <div class="player-section host-section">
+                <div class="food-icons" id="host-food-icons">
+                    <div class="food-icon">🥪</div>
+                    <div class="food-icon">🌮</div>
+                    <div class="food-icon">🌭</div>
+                    <div class="food-icon">🥙</div>
+                    <div class="food-icon">🍜</div>
+                    <div class="food-icon">🍱</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Game Modal -->
+    <div class="end-game-modal" id="end-game-modal" style="display: none;">
+        <div class="end-game-content">
+            <div class="end-game-winner">
+                <h2 class="winner-name" id="winner-name">Host Name</h2>
+                <div class="winner-amount">
+                    <span class="currency-symbol">₾</span>
+                    <span class="amount" id="winner-amount">0</span>
+                </div>
+            </div>
+            <button class="close-end-game-btn" id="close-end-game-btn">×</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

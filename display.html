@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ჭამე ან აჭამე - Display View</title>
+    <link rel="stylesheet" href="display.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-player-section">
+                <div class="header-name-display guest-header-display" id="display-guest-name">Guest Name</div>
+                <div class="header-points-section">
+                    <div class="points-display-wrapper">
+                        <span class="currency-prefix">₾</span>
+                        <div class="header-points-display" id="display-guest-points">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <h1>ჭამე ან აჭამე</h1>
+            </div>
+            <div class="header-player-section">
+                <div class="header-name-display host-header-display" id="display-host-name">Host Name</div>
+                <div class="header-points-section">
+                    <div class="points-display-wrapper">
+                        <span class="currency-prefix">₾</span>
+                        <div class="header-points-display" id="display-host-points">0</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="main-game-area">
+            <!-- Guest Section -->
+            <div class="player-section guest-section">
+                <div class="food-icons" id="display-guest-food-icons">
+                    <div class="food-icon">🍎</div>
+                    <div class="food-icon">🍕</div>
+                    <div class="food-icon">🍔</div>
+                    <div class="food-icon">🥗</div>
+                    <div class="food-icon">🍰</div>
+                    <div class="food-icon">🍟</div>
+                </div>
+            </div>
+
+            <!-- Center Grid -->
+            <div class="center-grid">
+                <div class="grid-container" id="display-grid-container">
+                    <div class="grid-square">1</div>
+                    <div class="grid-square">2</div>
+                    <div class="grid-square">3</div>
+                    <div class="grid-square">4</div>
+                    <div class="grid-square">5</div>
+                    <div class="grid-square">6</div>
+                    <div class="grid-square">7</div>
+                    <div class="grid-square">8</div>
+                    <div class="grid-square help-item" data-help-type="onion">
+                        <img src="images/onion.png" alt="Onion" class="help-image">
+                    </div>
+                    <div class="grid-square help-item" data-help-type="salty">
+                        <img src="images/salty.png" alt="Salty" class="help-image">
+                    </div>
+                    <div class="grid-square help-item" data-help-type="tomato">
+                        <img src="images/tomato.png" alt="Tomato" class="help-image">
+                    </div>
+                    <div class="grid-square challenge-item">ჩ</div>
+                    
+                    <!-- Display Game Interface (hidden by default, spans all grid) -->
+                    <div class="display-game-interface" id="display-game-interface" style="display: none; grid-column: 1 / -1; grid-row: 1 / -1;">
+                        <div class="display-content">
+                            <div class="display-main-content" id="display-main-content">
+                                <!-- This will show the selected number, food, help image, or challenge symbol -->
+                            </div>
+                            <div class="display-timer" id="display-timer" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Host Section -->
+            <div class="player-section host-section">
+                <div class="food-icons" id="display-host-food-icons">
+                    <div class="food-icon">🥪</div>
+                    <div class="food-icon">🌮</div>
+                    <div class="food-icon">🌭</div>
+                    <div class="food-icon">🥙</div>
+                    <div class="food-icon">🍜</div>
+                    <div class="food-icon">🍱</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="display.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Eat or Feed Game</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <div class="admin-nav">
+                <button class="nav-btn active" data-tab="foods">Foods</button>
+                <button class="nav-btn" data-tab="numbers">Numbers</button>
+                <button class="nav-btn" data-tab="helpers">Helpers</button>
+                <button class="nav-btn" data-tab="challenges">Challenges</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Foods Tab -->
+            <div class="tab-content active" id="foods-tab">
+                <div class="tab-header">
+                    <h2>Food Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-info" id="setup-guide-btn">Setup Guide</button>
+                        <button class="btn btn-secondary" id="download-all-images-btn">Download All Images</button>
+                        <button class="btn btn-success" id="save-data-btn">💾 Save Data</button>
+                        <button class="add-btn" id="add-food-btn">+ Add New Food</button>
+                    </div>
+                </div>
+                
+                <div class="foods-grid" id="foods-grid">
+                    <!-- Foods will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- Numbers Tab -->
+            <div class="tab-content" id="numbers-tab">
+                <div class="tab-header">
+                    <h2>Number Configuration</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-success" id="save-data-btn-numbers">💾 Save Data</button>
+                    </div>
+                </div>
+                <div class="config-section">
+                    <div class="top-controls-container">
+                        <div class="food-search-section">
+                            <h3>Search Foods</h3>
+                            <div class="search-container">
+                                <input type="text" id="food-search-input" placeholder="Type to search foods..." 
+                                       onkeyup="adminPanel.filterFoods(this.value)">
+                                <button class="btn btn-secondary" onclick="adminPanel.clearFoodSearch()">Clear</button>
+                            </div>
+                            <div class="search-results" id="search-results"></div>
+                        </div>
+                        
+                        <div class="default-points-section">
+                            <h3>Default Points for All Numbers</h3>
+                            <div class="default-points-controls">
+                                <div class="points-input-group">
+                                    <label for="default-success-points">Default Success Points:</label>
+                                    <input type="number" id="default-success-points" 
+                                           value="150" onchange="adminPanel.updateDefaultNumberPoints('successPoints', parseInt(this.value))">
+                                </div>
+                                <div class="points-input-group">
+                                    <label for="default-fail-points">Default Fail Points:</label>
+                                    <input type="number" id="default-fail-points" 
+                                           value="-100" onchange="adminPanel.updateDefaultNumberPoints('failPoints', parseInt(this.value))">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="number-mapping" id="number-mapping">
+                        <!-- Number mappings will be loaded here -->
+                    </div>
+                    
+                    <!-- Super Game Configuration -->
+                    <div class="super-game-config">
+                        <h3>Super Game Configuration</h3>
+                        <div class="super-game-item">
+                            <div class="super-game-header">
+                                <div class="super-game-title">სუპერ თამაში</div>
+                                <div class="super-game-description">Special game with custom food</div>
+                            </div>
+                            <div class="super-game-controls">
+                                <div class="points-input-group" style="grid-column: 1 / -1;">
+                                    <label>Super Game Food:</label>
+                                    <select id="super-game-food-select" onchange="adminPanel.updateSuperGameConfig('foodId', this.value)">
+                                        <option value="">Select Food</option>
+                                    </select>
+                                    <span class="multiplier-text">Food to display during super game</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Helpers Tab -->
+            <div class="tab-content" id="helpers-tab">
+                <div class="tab-header">
+                    <h2>Helper Configuration</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-success" id="save-data-btn-helpers">💾 Save Data</button>
+                    </div>
+                </div>
+                <div class="config-section">
+                    <p>Configure helper items and their properties</p>
+                    <div class="helpers-list" id="helpers-list">
+                        <!-- Helpers will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges Tab -->
+            <div class="tab-content" id="challenges-tab">
+                <div class="tab-header">
+                    <h2>Challenge Configuration</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-success" id="save-data-btn-challenges">💾 Save Data</button>
+                    </div>
+                </div>
+                <div class="config-section">
+                    <p>Configure challenge properties</p>
+                    <div class="challenge-config" id="challenge-config">
+                        <!-- Challenge config will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Food Modal -->
+    <div class="modal" id="add-food-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Food</h3>
+                <button class="close-btn" id="close-add-food-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-food-form">
+                    <div class="form-group">
+                        <label for="food-name">Food Name:</label>
+                        <input type="text" id="food-name" name="foodName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="food-image">Food Image:</label>
+                        <input type="file" id="food-image" name="foodImage" accept="image/*" required>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-add-food">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Food</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Food Modal -->
+    <div class="modal" id="edit-food-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Food</h3>
+                <button class="close-btn" id="close-edit-food-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-food-form">
+                    <input type="hidden" id="edit-food-id" name="foodId">
+                    <div class="form-group">
+                        <label for="edit-food-name">Food Name:</label>
+                        <input type="text" id="edit-food-name" name="foodName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-food-image">Food Image:</label>
+                        <input type="file" id="edit-food-image" name="foodImage" accept="image/*">
+                        <div class="current-image" id="current-image"></div>
+                        <div class="image-preview" id="edit-image-preview"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-edit-food">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Food</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

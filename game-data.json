@@ -1,0 +1,162 @@
+{
+  "foods": [
+    {
+      "id": "food_1758802415826",
+      "name": "ბურგერი",
+      "imagePath": "images/foods/food_1758802415826.png",
+      "createdAt": "2025-09-25T12:13:35.826Z"
+    },
+    {
+      "id": "food_1758802450676",
+      "name": "კიტრი",
+      "imagePath": "images/foods/food_1758802450676.png",
+      "createdAt": "2025-09-25T12:14:10.676Z",
+      "hideDisplay": false
+    },
+    {
+      "id": "food_1758802473631",
+      "name": "ჰოთ დოგი",
+      "imagePath": "images/foods/food_1758802473631.png",
+      "createdAt": "2025-09-25T12:14:33.631Z",
+      "hideDisplay": false
+    },
+    {
+      "id": "food_1758802490392",
+      "name": "ხინკალი",
+      "imagePath": "images/foods/food_1758802490392.png",
+      "createdAt": "2025-09-25T12:14:50.392Z",
+      "hideDisplay": true
+    },
+    {
+      "id": "food_1758802504122",
+      "name": "კივი",
+      "imagePath": "images/foods/food_1758802504122.png",
+      "createdAt": "2025-09-25T12:15:04.122Z"
+    },
+    {
+      "id": "food_1758802514462",
+      "name": "ლიმონი",
+      "imagePath": "images/foods/food_1758802514462.png",
+      "createdAt": "2025-09-25T12:15:14.462Z"
+    },
+    {
+      "id": "food_1758802526925",
+      "name": "მანგო",
+      "imagePath": "images/foods/food_1758802526925.png",
+      "createdAt": "2025-09-25T12:15:26.925Z",
+      "hideDisplay": false
+    },
+    {
+      "id": "food_1758802542107",
+      "name": "ფორთოხალი",
+      "imagePath": "images/foods/food_1758802542107.png",
+      "createdAt": "2025-09-25T12:15:42.107Z"
+    },
+    {
+      "id": "food_1758802555128",
+      "name": "პიცა",
+      "imagePath": "images/foods/food_1758802555128.png",
+      "createdAt": "2025-09-25T12:15:55.128Z",
+      "hideDisplay": false
+    },
+    {
+      "id": "food_1758802569567",
+      "name": "პომიდორი",
+      "imagePath": "images/foods/food_1758802569567.png",
+      "createdAt": "2025-09-25T12:16:09.567Z"
+    },
+    {
+      "id": "food_1758802584043",
+      "name": "შაურმა",
+      "imagePath": "images/foods/food_1758802584043.png",
+      "createdAt": "2025-09-25T12:16:24.043Z",
+      "hideDisplay": true
+    },
+    {
+      "id": "food_1758802599140",
+      "name": "მარწყვი",
+      "imagePath": "images/foods/food_1758802599140.png",
+      "createdAt": "2025-09-25T12:16:39.140Z"
+    },
+    {
+      "id": "food_1758802692883",
+      "name": "კარტოფილი",
+      "imagePath": "images/foods/food_1758802692883.png",
+      "createdAt": "2025-09-25T12:18:12.883Z"
+    },
+    {
+      "id": "food_1758817229768",
+      "name": "ლაიმი",
+      "imagePath": "images/foods/food_1758817229768.png",
+      "createdAt": "2025-09-25T16:20:29.769Z",
+      "hideDisplay": true
+    }
+  ],
+  "numberMapping": {
+    "1": "food_1758802415826",
+    "2": "food_1758802450676",
+    "3": "food_1758802473631",
+    "4": "food_1758802490392",
+    "5": "food_1758802504122",
+    "6": "food_1758817229768",
+    "7": "food_1758802526925",
+    "8": "food_1758802584043",
+    "9": "food_1758802555128",
+    "10": "food_1758802599140",
+    "11": "food_1758802569567",
+    "12": "food_1758802692883"
+  },
+  "helpers": [
+    {
+      "id": "helper_1",
+      "name": "Onion",
+      "imagePath": "images/onion.png",
+      "text": "Random Text 1",
+      "successPoints": 150,
+      "failPoints": -100,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "helper_2",
+      "name": "Salty",
+      "imagePath": "images/salty.png",
+      "text": "Random Text 2",
+      "successPoints": 150,
+      "failPoints": -100,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "helper_3",
+      "name": "Tomato",
+      "imagePath": "images/tomato.png",
+      "text": "Random Text 3",
+      "successPoints": 150,
+      "failPoints": -100,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "challenge_1",
+      "name": "Special Challenge",
+      "text": "ჩელენჯი",
+      "successPoints": 150,
+      "failPoints": -100,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "defaultSuccessPoints": 150,
+    "defaultFailPoints": -100,
+    "defaultTimerMinutes": 3,
+    "lastUpdated": "2025-09-25T16:55:16.769Z"
+  },
+  "activeHelpers": [
+    "helper_1",
+    "helper_2",
+    "helper_3"
+  ],
+  "superGame": {
+    "foodId": "food_1758802542107"
+  }
+}

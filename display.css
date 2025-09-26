@@ -1,0 +1,497 @@
+/* Display View CSS - Identical styling to control panel */
+
+/* CSS Custom Properties */
+:root {
+    --primary-color: #007bff;
+    --btn-hover: #0056b3;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* You can add global styles to this file, and also import other style files */
+@import url(https://db.onlinewebfonts.com/c/e8265e33dfba2c2751ec163c68553e74?family=Gilroy+GEO+Heavy);
+
+@font-face {
+  font-family: "Gilroy GEO Heavy";
+  src: url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.eot");
+  src: url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.eot?#iefix")format("embedded-opentype"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.woff2")format("woff2"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.woff")format("woff"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.ttf")format("truetype"),
+  url("https://db.onlinewebfonts.com/t/e8265e33dfba2c2751ec163c68553e74.svg#Gilroy GEO Heavy")format("svg");
+}
+
+@font-face {
+  font-family: 'DM Grigol Robakidze';
+  src: url('DM-Grigol-Robakidze.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Gilroy GEO Heavy", sans-serif;
+}
+
+body {
+    background-image: url('images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    overflow: hidden;
+    color: #000;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styles - Same as control panel */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-player-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    min-width: 200px;
+    width: 25%;
+}
+
+.header-name-display {
+    font-size: 2.5rem;
+    padding: 5px;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+    color: #000;
+    font-weight: bold;
+    width: 100%;
+}
+
+.header-points-section {
+    position: relative;
+}
+
+.points-display-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-points-display {
+    width: 200px;
+    padding: 0 40px 0 15px;
+    border-radius: 8px;
+    font-size: 3rem;
+    text-align: center;
+    font-weight: bold;
+    color: #000;
+    background: white;
+}
+
+.currency-prefix {
+    position: absolute;
+    right: 12px;
+    font-size: 3rem;
+    color: #000;
+    pointer-events: none;
+}
+
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-center h1 {
+    font-size: 6rem;
+    letter-spacing: 14px;
+    font-weight: bold;
+    font-family: 'DM Grigol Robakidze', sans-serif;
+    color: #000;
+    text-align: center;
+    margin: 0;
+}
+
+/* Main Game Area */
+.main-game-area {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+    grid-template-rows: 1fr;
+    flex: 1;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px;
+    min-height: 0;
+}
+
+/* Player Sections */
+.player-section {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.food-icons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+}
+
+.food-icon {
+    width: 100%;
+    height: 100%;
+    font-size: 4rem;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default; /* Read-only */
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.food-icon.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Animations */
+@keyframes scaleUp {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes foodReveal {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.food-reveal-animation {
+    animation: foodReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Center Grid */
+.center-grid {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid #000;
+    background: transparent;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.grid-square {
+    font-size: 11rem;
+    border: 1px solid #000;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default; /* Read-only */
+    user-select: none;
+    font-weight: bold;
+}
+
+.grid-square.disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    position: relative;
+}
+
+.grid-square.disabled::before {
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    background: rgba(255, 217, 0, 0.7);
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.grid-square.disabled > * {
+    position: relative;
+    z-index: 2;
+    opacity: 0.3;
+}
+
+.help-image {
+    width: 70%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.help-text {
+    font-size: 2rem;
+    color: #000;
+    font-weight: bold;
+}
+
+/* Display Game Interface */
+.display-game-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    position: relative;
+    border: 1px solid #000;
+}
+
+.display-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    height: 100%;
+    width: 100%;
+}
+
+.display-main-content {
+    font-size: 8rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.display-main-content div {
+    font-weight: bold;
+}
+
+.display-main-content img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+}
+
+.display-timer {
+    font-size: 15rem;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .grid-container {
+        width: 70vh;
+        height: 50vh;
+    }
+    
+    .grid-square {
+        font-size: 9rem;
+    }
+    
+    .display-main-content {
+        font-size: 6rem;
+    }
+    
+    .display-timer {
+        font-size: 8rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-game-area {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 2fr auto;
+    }
+    
+    .player-section {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    
+    .food-icons {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: 1fr;
+        max-width: none;
+        height: auto;
+    }
+    
+    .grid-container {
+        width: 90vw;
+        height: 50vh;
+    }
+    
+    .header-center h1 {
+        font-size: 2rem;
+    }
+    
+    .header-name-display {
+        font-size: 1.5rem;
+    }
+    
+    .header-points-display {
+        font-size: 2rem;
+        width: 120px;
+    }
+}
+
+/* End Game Display Styles */
+.end-game-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 30px;
+    text-align: center;
+}
+
+.guest-name-display {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #000;
+    font-family: 'DM Grigol Robakidze', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 0;
+}
+
+.won-amount-label {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #000;
+    font-family: 'DM Grigol Robakidze', sans-serif;
+    margin: 0;
+}
+
+.guest-points-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #000;
+    background: #f8f9fa;
+    padding: 30px 50px;
+    border-radius: 20px;
+    border: 3px solid #000;
+    box-shadow: var(--shadow);
+}
+
+.guest-points-display .currency-symbol {
+    font-size: 3.5rem;
+    color: #000;
+}
+
+.guest-points-display .amount {
+    font-size: 4rem;
+    color: #000;
+}
+
+/* Responsive design for end game display */
+@media (max-width: 768px) {
+    .guest-name-display {
+        font-size: 4rem;
+    }
+    
+    .won-amount-label {
+        font-size: 2.5rem;
+    }
+    
+    .guest-points-display {
+        font-size: 3rem;
+        padding: 25px 40px;
+    }
+    
+    .guest-points-display .currency-symbol {
+        font-size: 2.5rem;
+    }
+    
+    .guest-points-display .amount {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .guest-name-display {
+        font-size: 3rem;
+    }
+    
+    .won-amount-label {
+        font-size: 2rem;
+    }
+    
+    .guest-points-display {
+        font-size: 2.5rem;
+        padding: 20px 30px;
+    }
+    
+    .guest-points-display .currency-symbol {
+        font-size: 2rem;
+    }
+    
+    .guest-points-display .amount {
+        font-size: 2.5rem;
+    }
+}
